@@ -321,6 +321,33 @@ public final actor PluginCommunication {
 		}
 	}
 
+	/// Send an event over the socket and wait for the WebSocket to deliver it.
+	///
+	/// Use this instead of `sendEvent(_:action:context:device:payload:)` when the caller needs to know
+	/// when the message has been sent, for example to throttle frequent image or feedback updates.
+	///
+	/// - Parameters:
+	///   - eventType: The event type.
+	///   - action: The action from which the event originates.
+	///   - context: The context token.
+	///   - device: The device the event is associated with.
+	///   - payload: The payload for the action.
+	/// - Throws: Errors while encoding the data to JSON or sending it over the socket.
+	public func sendEventAndWait<P: Encodable & Sendable>(_ eventType: SendableEventKey, action: String? = nil, context: String?, device: String? = nil, payload: P?) async throws {
+
+		let event = SendableEvent(event: eventType,
+								  action: action,
+								  context: context,
+								  device: device,
+								  payload: payload)
+
+		let data = try encoder.encode(event)
+
+		try await task.send(URLSessionWebSocketTask.Message.data(data))
+
+		log.log("Completed \(eventType.rawValue, privacy: .public)")
+	}
+
 	/// Send raw events over the the socket.
 	///
 	/// - Parameters:

@@ -9,6 +9,7 @@
   - `NeoInfobarAction` convenience protocol
   - `Action.isNeoInfobar`
   - Optional `controller` on `Layout`
+- `PluginCommunication.sendEventAndWait(_:action:context:device:payload:)` to await delivery of an event
 
 ## 0.7.1 / 2026-08-31
 
