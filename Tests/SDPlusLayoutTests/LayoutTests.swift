@@ -37,6 +37,29 @@ final class LayoutTests: XCTestCase {
 		}
 	}
 
+	func testEncodeNeoController() throws {
+		let layout = Layout(id: "infobar", controller: .neo) {
+			Text(key: "title", value: "Hello")
+				.frame(width: 152, height: 20)
+				.position(x: 40, y: 15)
+		}
+
+		let data = try JSONEncoder().encode(layout)
+		let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+
+		XCTAssertEqual(json["controller"] as? String, "Neo")
+		XCTAssertEqual(json["id"] as? String, "infobar")
+	}
+
+	func testEncodeWithoutController() throws {
+		let layout = Layout(id: "custom") { }
+
+		let data = try JSONEncoder().encode(layout)
+		let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+
+		XCTAssertNil(json["controller"])
+	}
+
 	func testEncodeColor() throws {
 		let color = Color.blueviolet
 

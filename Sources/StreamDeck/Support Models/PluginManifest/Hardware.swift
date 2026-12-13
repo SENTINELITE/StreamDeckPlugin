@@ -79,6 +79,11 @@ public struct Size: Decodable {
 public enum ControllerType: String, Codable, CustomStringConvertible {
 	case keypad = "Keypad"
 	case encoder = "Encoder"
+
+	/// The Infobar on Stream Deck Neo.
+	///
+	/// - Note: Available from Stream Deck 7.6.
+	case neo = "Neo"
 	
 	public var description: String {
 		rawValue

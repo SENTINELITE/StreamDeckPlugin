@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// [Layouts](https://developer.elgato.com/documentation/stream-deck/sdk/layouts) describe how information is shown on the Stream Deck + touch display.
+/// [Layouts](https://docs.elgato.com/streamdeck/sdk/references/layouts) describe how information is shown on the Stream Deck + touch display and the Stream Deck Neo Infobar.
 ///
 /// There are built-in pre-defined layouts or create a custom layout JSON file. The layout name or path to the custom layout json file is defined in the manifest.
 ///

@@ -1,0 +1,15 @@
+{
+  "action": "com.elgato.example.neo-infobar",
+  "event": "willAppear",
+  "context": "opaqueValue",
+  "device": "opaqueValue",
+  "payload": {
+    "controller": "Neo",
+    "settings": {},
+    "coordinates": {
+      "column": 0,
+      "row": 0
+    },
+    "isInMultiAction": false
+  }
+}

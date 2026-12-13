@@ -236,7 +236,7 @@ public extension Action {
 		}
 	}
 
-	/// The plugin can send a `setFeedback` event to the Stream Deck application to dynamically change properties of items on the Stream Deck + touch display layout.
+	/// The plugin can send a `setFeedback` event to the Stream Deck application to dynamically change properties of items on the Stream Deck + touch display or Stream Deck Neo Infobar layout.
 	func setFeedback(_ payload: [String: Any]) {
 		Task {
 			await PluginCommunication.shared.sendEvent(.setFeedback,
@@ -245,7 +245,7 @@ public extension Action {
 		}
 	}
 
-	/// The plugin can send a `setFeedback` event to the Stream Deck application to dynamically change properties of items on the Stream Deck + touch display layout.
+	/// The plugin can send a `setFeedback` event to the Stream Deck application to dynamically change properties of items on the Stream Deck + touch display or Stream Deck Neo Infobar layout.
 	func setFeedback(_ payload: LayoutSettings) {
 		Task {
 			await PluginCommunication.shared.sendEvent(.setFeedback,
@@ -254,7 +254,9 @@ public extension Action {
 		}
 	}
 
-	/// The plugin can send a `setFeedbackLayout` event to the Stream Deck application to dynamically change the current Stream Deck + touch display layout.
+	/// The plugin can send a `setFeedbackLayout` event to the Stream Deck application to dynamically change the current Stream Deck + touch display or Stream Deck Neo Infobar layout.
+	///
+	/// Stream Deck Neo Infobar actions must set their layout every time `willAppear` is received.
 	///
 	/// `setFeedbackLayout` can use the `id` of a built-in layout or the `id` of a custom layout..
 	/// - Parameter layout: The layout to set.

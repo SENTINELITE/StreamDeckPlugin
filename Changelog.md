@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Stream Deck Neo Infobar support (Stream Deck 7.6+)
+  - `ControllerType.neo` (`"Neo"`) for manifests and `willAppear`/`willDisappear` events
+  - `NeoInfobarAction` convenience protocol
+  - `Action.isNeoInfobar`
+  - Optional `controller` on `Layout`
+
 ## 0.7.1 / 2026-08-31
 
 ### Added

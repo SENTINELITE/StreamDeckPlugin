@@ -10,22 +10,39 @@ import Foundation
 public struct Layout: Identifiable, Encodable {
 
 	enum CodingKeys: String, CodingKey {
+		case controller
 		case id
 		case items
 	}
 
+	/// The controller a layout is intended for.
+	public enum Controller: String, Encodable, Sendable {
+		/// The Stream Deck + touch display, 200 × 100 px.
+		case encoder = "Encoder"
+
+		/// The Stream Deck Neo Infobar, 232 × 50 px.
+		///
+		/// - Note: Available from Stream Deck 7.6.
+		case neo = "Neo"
+	}
+
 	public let id: LayoutName
+
+	/// The controller the layout is intended for.
+	public let controller: Controller?
 
 	var items: [any LayoutItem]
 
-	public init(id: LayoutName, @ItemBuilder items: () -> [any LayoutItem]) {
+	public init(id: LayoutName, controller: Controller? = nil, @ItemBuilder items: () -> [any LayoutItem]) {
 		self.id = id
+		self.controller = controller
 		self.items = items()
 	}
 
 	public func encode(to encoder: Encoder) throws {
 		var container = encoder.container(keyedBy: CodingKeys.self)
 
+		try container.encodeIfPresent(controller, forKey: .controller)
 		try container.encode(id.id, forKey: .id)
 
 		var itemContainer = container.nestedUnkeyedContainer(forKey: .items)

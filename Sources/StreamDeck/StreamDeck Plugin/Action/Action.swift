@@ -62,10 +62,11 @@ public protocol Action {
 	
 	/// Specifies an array of controllers.
 	///
-	/// Valid values include "Keypad" and "Encoder".
+	/// Valid values include "Keypad", "Encoder", and "Neo".
 	///
 	/// Include "Keypad" to have an action shown for standard StreamDeck keys.
 	/// Include "Encoder" to have an action down for the StreamDeck+ dials. 
+	/// Include "Neo" to have an action shown for the Stream Deck Neo Infobar.
 	static var controllers: [ControllerType] { get }
 	
 	/// An object containing encoder information.

@@ -57,6 +57,9 @@ struct TestEvent {
 	static var willAppear: Data = {
 		TestEvent.shared.data(for: "willAppear.json")
 	}()
+	static var willAppearNeo: Data = {
+		TestEvent.shared.data(for: "willAppearNeo.json")
+	}()
 	static var willDisappear: Data = {
 		TestEvent.shared.data(for: "willDisappear.json")
 	}()

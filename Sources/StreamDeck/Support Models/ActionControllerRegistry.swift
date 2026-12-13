@@ -55,6 +55,11 @@ extension Action {
 		ActionControllerRegistry.shared[self]!.controllerType
 	}
 
+	/// Whether the action instance is displayed on a Stream Deck Neo Infobar.
+	public var isNeoInfobar: Bool {
+		controllerType == .neo
+	}
+
 	/// The coordinates at which this instance is located.
 	public var coordinates: Coordinates? {
 		ActionControllerRegistry.shared[self]!.coordinates

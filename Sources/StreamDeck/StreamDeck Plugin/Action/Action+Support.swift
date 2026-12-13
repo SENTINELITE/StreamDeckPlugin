@@ -52,6 +52,27 @@ extension EncoderAction {
 	public static var states: [StreamDeck.PluginActionState]? { nil }
 }
 
+/// A convenience protocol that provides default values for an `Action`.
+///
+/// Use this protocol to create a display-only action for the Stream Deck Neo Infobar.
+/// Infobar actions don't receive key or dial events; they render a layout
+/// which is set with `setFeedbackLayout(_:)` in `willAppear` and updated with `setFeedback(_:)`.
+///
+/// - `states` is set to `nil`
+/// - `controllers` is set to `[.neo]`
+/// - `encoder` is set to `nil`.
+///
+/// - Note: Available from Stream Deck 7.6.
+public protocol NeoInfobarAction: Action { }
+
+extension NeoInfobarAction {
+	public static var controllers: [ControllerType] { [.neo] }
+
+	public static var encoder: RotaryEncoder? { nil }
+
+	public static var states: [PluginActionState]? { nil }
+}
+
 extension Action {
 	
 	// MARK: Defaults
